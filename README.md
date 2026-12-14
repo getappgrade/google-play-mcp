@@ -81,4 +81,6 @@ The MCP server provides a toolset to retrieve different types of data directly f
 
 ## Skills
 
-TBD
+| Skill | Description |
+| --- | --- |
+| [`advanced-reviews-analysis`](skills/advanced-reviews-analysis/SKILL.md) | Fetch Google Play reviews, analyse them and provide a report. |
