@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.getappgrade/google-play-mcp",
+  "title": "Google Play Explorer",
+  "description": "A remote analytics MCP server to explore Google Play Store",
+  "repository": {
+    "id": "1495403268",
+    "url": "https://github.com/getappgrade/google-play-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://getappgrade.com/mcp/google-play",
+  "version": "1.1.0",
+  "icons": [
+    {
+      "src": "https://getappgrade.com/media/email/logo-round.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.getappgrade.com/mcp"
+    }
+  ]
+}
