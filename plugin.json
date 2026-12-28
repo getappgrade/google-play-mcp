@@ -1,0 +1,110 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-play-explorer",
+  "version": "1.1.0",
+  "description": "Explore Google Play Store: app details, reviews, charts, search results, and more.",
+  "author": {
+    "name": "AppGrade",
+    "email": "info@getappgrade.com",
+    "url": "https://getappgrade.com"
+  },
+  "homepage": "https://getappgrade.com/mcp/google-play",
+  "repository": "https://github.com/getappgrade/google-play-mcp",
+  "keywords": [
+    "google play",
+    "play store",
+    "aso",
+    "android",
+    "app",
+    "reviews",
+    "charts",
+    "research",
+    "analysis"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Google Play Store Explorer",
+        "shortDescription": "Google Play app data & reviews",
+        "longDescription": "Google Play Store Explorer gives AI agents access to structured Google Play Store data: exact app details, reviews, chart data, search results and suggestions, developer portfolios, and similar apps. Use it for ASO and keyword research, competitor analysis, niche discovery, market research, and user review analysis. Requires a free AppGrade account and browser sign-in.",
+        "developerName": "AppGrade",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "ASO",
+          "Keyword research",
+          "Review analysis",
+          "Competitor analysis",
+          "Data mining",
+          "App search"
+        ],
+        "websiteURL": "https://getappgrade.com/mcp/google-play",
+        "supportURL": "https://getappgrade.com/mcp/google-play",
+        "privacyPolicyURL": "https://getappgrade.com/legal/privacy",
+        "termsOfServiceURL": "https://getappgrade.com/legal/terms",
+        "defaultPrompt": [
+          "Show exact install, rating, and review counts for the Instagram app.",
+          "Give me a summary of Google Play reviews for the DeepSeek app from the past week.",
+          "Compare Spotify's ranking in the Top Grossing chart across different countries and export the results as a CSV."
+        ],
+        "brandColor": "#2b7fff",
+        "brandColorDark": "#5095ff",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Get exact details for a Google Play app",
+              "prompt": "What is the exact install count, rating, and price of Instagram (com.instagram.android) on Google Play?",
+              "tools_triggered": "get_app_details",
+              "expected_behavior": "Returns structured Google Play details for com.instagram.android, including exact installsCount, avgRate, and price info."
+            },
+            {
+              "description": "Find apps by search query",
+              "prompt": "Find the top Google Play apps for the search query 'habit tracker'.",
+              "tools_triggered": "find_apps",
+              "expected_behavior": "Returns the top matching Google Play apps with their package IDs and summary details."
+            },
+            {
+              "description": "List top apps from a Google Play chart",
+              "prompt": "List the top 10 free Productivity apps on Google Play in the US.",
+              "tools_triggered": "get_chart_apps",
+              "expected_behavior": "Returns up to 10 top free Productivity apps from the US Google Play chart."
+            },
+            {
+              "description": "Summarize recent user reviews",
+              "prompt": "Summarize what users complain about in the latest reviews for WhatsApp (com.whatsapp) on Google Play.",
+              "tools_triggered": "get_app_reviews",
+              "expected_behavior": "Fetches recent reviews for com.whatsapp and summarizes common complaints from the sampled reviews."
+            },
+            {
+              "description": "Get Google Play search suggestions",
+              "prompt": "Get Google Play search suggestions for 'photo editor'.",
+              "tools_triggered": "get_search_suggestions",
+              "expected_behavior": "Returns Google Play autocomplete suggestions related to 'photo editor'."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Modify Google Play listing data",
+              "prompt": "Change my app's Google Play rating to 5 stars."
+            },
+            {
+              "description": "Access private Google Play Console data",
+              "prompt": "Show revenue and crash reports from my Google Play Console."
+            },
+            {
+              "description": "Analyze Apple App Store data",
+              "prompt": "Summarize reviews for this iOS app on the Apple App Store."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/pGcY0cJH8_4"
+      },
+      "publication": {
+        "release_notes": "Initial release with Google Play app details, search, charts, developer apps, similar apps, search suggestions, and review analysis tools."
+      }
+    }
+  }
+}

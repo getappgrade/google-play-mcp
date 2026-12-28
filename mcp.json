@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "appgrade": {
+      "type": "streamable-http",
+      "url": "https://mcp.getappgrade.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://rqpmpeiazsdoxnfoamtr.supabase.co/auth/v1/oauth/authorize",
+            "tokenUrl": "https://rqpmpeiazsdoxnfoamtr.supabase.co/auth/v1/oauth/token",
+            "registrationUrl": "https://rqpmpeiazsdoxnfoamtr.supabase.co/auth/v1/oauth/clients/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
