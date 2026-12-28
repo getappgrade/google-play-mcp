@@ -6,45 +6,35 @@ This repository contains docs and skills for the AppGrade MCP server that lets A
 
 - **Endpoint:** `https://mcp.getappgrade.com/mcp`
 - **Transport:** Streamable HTTP
-- **Auth:** API key sent in the `X-API-Key` header
-
-To get a free API key, enter your email at [getappgrade.com/mcp/google-play](https://getappgrade.com/mcp/google-play).
+- **Auth:** OAuth. When prompted, complete the AppGrade OAuth sign-in in your browser. No API key or manually configured HTTP headers are required.
 
 ### Connection
 
-#### Claude
-
-Run this command in your terminal:
+#### Claude (CLI)
 
 ```sh
-claude mcp add \
-  --transport http appgrade https://mcp.getappgrade.com/mcp \
-  --header "X-API-Key: YOUR_API_KEY"
+claude mcp add --transport http appgrade https://mcp.getappgrade.com/mcp
 ```
 
-#### Codex
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.appgrade]
-url = "https://mcp.getappgrade.com/mcp"
-
-[mcp_servers.appgrade.http_headers]
-X-API-Key = "YOUR_API_KEY"
-```
-
-#### OpenCode
-
-Run this command in your terminal (`--global` makes the server available in every project):
+#### Codex (CLI)
 
 ```sh
-opencode mcp add appgrade --global \
-  --url https://mcp.getappgrade.com/mcp \
-  --header 'X-API-Key=YOUR_API_KEY'
+codex mcp add appgrade --url https://mcp.getappgrade.com/mcp
 ```
 
-#### Other clients
+#### Grok (CLI)
+
+```sh
+grok mcp add --transport http appgrade https://mcp.getappgrade.com/mcp
+```
+
+#### OpenCode (CLI)
+
+```sh
+opencode mcp add appgrade --url https://mcp.getappgrade.com/mcp
+```
+
+#### Other clients:
 
 Basic JSON configuration:
 
@@ -53,10 +43,7 @@ Basic JSON configuration:
   "mcpServers": {
     "appgrade": {
       "type": "http",
-      "url": "https://mcp.getappgrade.com/mcp",
-      "headers": {
-        "X-API-Key": "YOUR_API_KEY"
-      }
+      "url": "https://mcp.getappgrade.com/mcp"
     }
   }
 }
